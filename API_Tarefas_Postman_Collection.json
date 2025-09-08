@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "API Tarefas - THALLES DANIEL DE CARVALHO SOARES",
+    "description": "Coleção Postman para testar a API de Gerenciamento de Tarefas\nDesenvolvido por: THALLES DANIEL DE CARVALHO SOARES - RU: 4711386",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Criar Tarefa de Exemplo (com dados do aluno)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/exemplo",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tarefas", "exemplo"]
+        },
+        "description": "Cria uma tarefa de exemplo com os dados do aluno THALLES DANIEL DE CARVALHO SOARES - RU: 4711386"
+      }
+    },
+    {
+      "name": "2. Listar Todas as Tarefas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tarefas"]
+        },
+        "description": "Lista todas as tarefas cadastradas no sistema"
+      }
+    },
+    {
+      "name": "3. Buscar Tarefa por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tarefas", "1"]
+        },
+        "description": "Busca uma tarefa específica pelo ID"
+      }
+    },
+    {
+      "name": "4. Criar Nova Tarefa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Nova Tarefa - THALLES DANIEL DE CARVALHO SOARES\",\n  \"dataEntrega\": \"2024-02-15\",\n  \"responsavel\": \"THALLES DANIEL DE CARVALHO SOARES - RU: 4711386\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/tarefas",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tarefas"]
+        },
+        "description": "Cria uma nova tarefa com dados customizados"
+      }
+    },
+    {
+      "name": "5. Atualizar Tarefa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Tarefa Atualizada - THALLES DANIEL DE CARVALHO SOARES\",\n  \"dataEntrega\": \"2024-02-20\",\n  \"responsavel\": \"THALLES DANIEL DE CARVALHO SOARES - RU: 4711386\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tarefas", "1"]
+        },
+        "description": "Atualiza uma tarefa existente pelo ID"
+      }
+    },
+    {
+      "name": "6. Deletar Tarefa",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tarefas/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tarefas", "1"]
+        },
+        "description": "Remove uma tarefa do sistema pelo ID"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
